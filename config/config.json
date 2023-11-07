@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "horizontal-mega-menu-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/horizontalMegaMenu/HorizontalMegaMenuWebPart.js",
+          "manifest": "./src/webparts/horizontalMegaMenu/HorizontalMegaMenuWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "HorizontalMegaMenuWebPartStrings": "lib/webparts/horizontalMegaMenu/loc/{locale}.js"
+  }
+}

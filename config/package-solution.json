@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "horizontal-mega-menu-client-side-solution",
+    "id": "809fe596-df83-466d-a1dc-18ec5c86bddc",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.17.4"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "horizontal-mega-menu description"
+      },
+      "longDescription": {
+        "default": "horizontal-mega-menu description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "horizontal-mega-menu Feature",
+        "description": "The feature that activates elements of the horizontal-mega-menu solution.",
+        "id": "f117d3d2-5b14-4744-802b-119878056c9f",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/horizontal-mega-menu.sppkg"
+  }
+}
