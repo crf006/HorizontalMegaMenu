@@ -38,7 +38,43 @@ export default class HorizontalMegaMenu extends React.Component<IHorizontalMegaM
                     return(
                       <React.Fragment>
                          <li>
-                          <a href={item.href}>{item.title}</a>
+                          <a href={item.href}>{item.title}        
+                            <span className = "drop-icon">
+                              <i className = "fas fa-chevron-down"></i>
+                            </span>
+                          </a>
+                          <div className = "sub-menu">
+                              <div className = "sub-menu-item">
+                                <h4>top categories</h4>
+                                  <ul>
+                                    {
+                                      item.items.map(submenu=>{
+                                          return(
+                                            <>
+                                              {submenu.columna==1 ? <li><a href = {submenu.href}>{submenu.title}</a></li> : ''}
+                                            </>
+                                            );
+                                      })
+                                    }
+                                  </ul>
+                              </div>
+                          </div>
+                          <div className = "sub-menu">
+                              <div className = "sub-menu-item">
+                                <h4>top categories</h4>
+                                  <ul>
+                                    {
+                                      item.items.map(submenu=>{
+                                          return(
+                                            <>
+                                              {submenu.columna==2 ? <li><a href = {submenu.href}>{submenu.title}</a></li> : ''}
+                                            </>
+                                            );
+                                      })
+                                    }
+                                  </ul>
+                              </div>
+                          </div>
                         </li>
                       </React.Fragment>
                     );
