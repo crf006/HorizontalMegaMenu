@@ -57,9 +57,7 @@ export default class HorizontalMegaMenu extends React.Component<IHorizontalMegaM
                                       })
                                     }
                                   </ul>
-                              </div>
-                          </div>
-                          <div className = "sub-menu">
+                              </div>                          
                               <div className = "sub-menu-item">
                                 <h4>top categories</h4>
                                   <ul>
@@ -73,6 +71,13 @@ export default class HorizontalMegaMenu extends React.Component<IHorizontalMegaM
                                       })
                                     }
                                   </ul>
+                              </div>
+                              <div className = "sub-menu-item">
+                                <h2>all essential devices and tools for home</h2>
+                                <button type = "button" className = "btn">shop here</button>
+                              </div>
+                              <div className = "sub-menu-item">
+                                <img src = {item.Image} alt = "" />
                               </div>
                           </div>
                         </li>
