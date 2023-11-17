@@ -48,6 +48,7 @@ export const menuOptions = [{
 {
     "title": "Gestión Financiera",
     "href": "/furniture-lights/bedroom/mattresses/c20000450150",
+    "Image":"https://areametro.sharepoint.com/Images1/amva2.jpg",
     "items": [
         {
             "title": "Gestión Documental",
@@ -69,6 +70,7 @@ export const menuOptions = [{
 {
     "title": "Proyectos",
     "href": "/browse/home-garden/bath-linen/towels/_/N-cpw",
+    "Image":"https://areametro.sharepoint.com/Images1/amva3.jpg",
     "items": [
         {
             "title": "Gestión Documental",
