@@ -12,14 +12,7 @@ export default class HorizontalMegaMenu extends React.Component<IHorizontalMegaM
       <React.Fragment>
         <div>
           <div className="main-wrapper">
-            <nav className="navbar">
-              <div className="brand-and-icon">
-                <a href="index.html" className="navbar-brand">Intranet</a>
-                <button type="button" className="navbar-toggler">
-                  <i className="fas fa-bars"/>
-                </button>
-              </div>
-
+            <nav className="navbar">              
               <div className="navbar-collapse">
                 <ul className="navbar-nav">
                 {

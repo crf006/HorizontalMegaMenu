@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
   "solution": {
-    "name": "horizontal-mega-menu-client-side-solution",
+    "name": "Mega-Menu",
     "id": "809fe596-df83-466d-a1dc-18ec5c86bddc",
     "version": "1.0.0.0",
     "includeClientSideAssets": true,
