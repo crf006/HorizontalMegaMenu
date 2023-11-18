@@ -11,7 +11,6 @@ import { IReadonlyTheme } from '@microsoft/sp-component-base';
 import * as strings from 'HorizontalMegaMenuWebPartStrings';
 import HorizontalMegaMenu from './components/HorizontalMegaMenu';
 import { IHorizontalMegaMenuProps } from './components/IHorizontalMegaMenuProps';
-import * as jQuery from 'jquery';
 export interface IHorizontalMegaMenuWebPartProps {
   description: string;
 }
@@ -39,9 +38,7 @@ export default class HorizontalMegaMenuWebPart extends BaseClientSideWebPart<IHo
   protected onInit(): Promise<void> {
     return this._getEnvironmentMessage().then(message => {
       this._environmentMessage = message;
-      jQuery("#workbenchPageContent").prop("style", "max-width: none");
-      jQuery(".SPCanvas-canvas").prop("style", "max-width: none");
-      jQuery(".CanvasZone").prop("style", "max-width: none");  
+      
     });
   }
 
