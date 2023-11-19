@@ -5,14 +5,19 @@ import { menuOptions } from '../AuxiliarFunctions/jsonObjs';
 import { SPComponentLoader } from '@microsoft/sp-loader';
 require('../css/stylemenu.css');
 
-
 export default class HorizontalMegaMenu extends React.Component<IHorizontalMegaMenuProps, {}> {
   public render(): React.ReactElement<IHorizontalMegaMenuProps> {
     return (
       <React.Fragment>
         <div>
           <div className="main-wrapper">
-            <nav className="navbar">              
+            <nav className="navbar">  
+            <div className = "brand-and-icon">
+          <a href = "index.html" className = "navbar-brand">ESHOP</a>
+          <button type = "button" className = "navbar-toggler">
+            <i className = "fas fa-bars" />
+          </button>
+        </div>            
               <div className="navbar-collapse">
                 <ul className="navbar-nav">
                 {

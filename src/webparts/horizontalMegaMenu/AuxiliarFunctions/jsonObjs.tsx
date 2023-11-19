@@ -1,5 +1,5 @@
 export const menuOptions = [{
-    "title": "Secretaría General",
+    "title": "Secretaría</br>General",
     "href": "#",
     "Image":"https://areametro.sharepoint.com/Images1/amvaimage.jpg",
     "items": [
@@ -46,7 +46,7 @@ export const menuOptions = [{
     ]
 },
 {
-    "title": "Gestión Financiera",
+    "title": "Gestión</br>Financiera",
     "href": "/furniture-lights/bedroom/mattresses/c20000450150",
     "Image":"https://areametro.sharepoint.com/Images1/amva2.jpg",
     "items": [
