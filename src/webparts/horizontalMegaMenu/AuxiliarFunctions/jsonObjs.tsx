@@ -1,7 +1,7 @@
 export const menuOptions = [{
-    "title": "Secretaría</br>General",
+    "title": "Secretaría General",
     "href": "#",
-    "Image":"https://areametro.sharepoint.com/Images1/amvaimage.jpg",
+    "Image":"/Images1/amvaimage.jpg",
     "items": [
         {
             "title": "Jurídica Administrativa",
@@ -46,9 +46,9 @@ export const menuOptions = [{
     ]
 },
 {
-    "title": "Gestión</br>Financiera",
-    "href": "/furniture-lights/bedroom/mattresses/c20000450150",
-    "Image":"https://areametro.sharepoint.com/Images1/amva2.jpg",
+    "title": "Gestión Financiera",
+    "href": "#",
+    "Image":"/Images1/amva2.jpg",
     "items": [
         {
             "title": "Gestión Documental",
@@ -69,8 +69,8 @@ export const menuOptions = [{
 },
 {
     "title": "Proyectos",
-    "href": "/browse/home-garden/bath-linen/towels/_/N-cpw",
-    "Image":"https://areametro.sharepoint.com/Images1/amva3.jpg",
+    "href": "#",
+    "Image":"/Images1/amva3.jpg",
     "items": [
         {
             "title": "Gestión Documental",
@@ -91,7 +91,7 @@ export const menuOptions = [{
 },
 {
     "title": "Planeación Integral",
-    "href": "/browse/home-garden/bath-linen/towels/_/N-cpw",
+    "href": "#",
     "items": [
         {
             "title": "Gestión Documental",
@@ -112,7 +112,7 @@ export const menuOptions = [{
 },
 {
     "title": "Ambiental",
-    "href": "/browse/home-garden/bath-linen/towels/_/N-cpw",
+    "href": "#",
     "items": [
         {
             "title": "Gestión Documental",
@@ -133,7 +133,7 @@ export const menuOptions = [{
 },
 {
     "title": "Movilidad",
-    "href": "/browse/home-garden/bath-linen/towels/_/N-cpw",
+    "href": "#",
     "items": [
         {
             "title": "Gestión Documental",
@@ -154,7 +154,7 @@ export const menuOptions = [{
 },
 {
     "title": "Cooperación y Convenios",
-    "href": "/browse/home-garden/bath-linen/towels/_/N-cpw",
+    "href": "#",
     "items": [
         {
             "title": "Gestión Documental",
@@ -175,7 +175,7 @@ export const menuOptions = [{
 },
 {
     "title": "Seguridad y Convivencia",
-    "href": "/browse/home-garden/bath-linen/towels/_/N-cpw",
+    "href": "#",
     "items": [
         {
             "title": "Gestión Documental",
@@ -196,7 +196,7 @@ export const menuOptions = [{
 },
 {
     "title": "Comunicaciones",
-    "href": "/browse/home-garden/bath-linen/towels/_/N-cpw",
+    "href": "#",
     "items": [
         {
             "title": "Gestión Documental",

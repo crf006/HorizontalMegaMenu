@@ -190,7 +190,7 @@
         flex-wrap: wrap;
         align-items: center;
         border-bottom: 1px solid #ddd;
-        padding: 0 5rem;
+        /*padding: 0 5rem;*/
         position: relative;
     }
     .navbar-toggler{
