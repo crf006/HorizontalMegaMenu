@@ -15,6 +15,7 @@ export interface IHorizontalMegaMenuWebPartProps {
   description: string;
 }
 import * as jQuery from "jquery";
+import { getSP } from './pnpjsConfig';
 
 export default class HorizontalMegaMenuWebPart extends BaseClientSideWebPart<IHorizontalMegaMenuWebPartProps> {
 
@@ -36,8 +37,7 @@ export default class HorizontalMegaMenuWebPart extends BaseClientSideWebPart<IHo
     ReactDom.render(element, this.domElement);
   }
   private changeHeaderPage() : void
-  {
-    console.log("Hi");
+  {   
     const headerBlock=document.querySelector("div[class^='headerRow']");
     if(headerBlock) headerBlock.innerHTML='';
   }
@@ -46,6 +46,8 @@ export default class HorizontalMegaMenuWebPart extends BaseClientSideWebPart<IHo
     this.changeHeaderPage();
     return this._getEnvironmentMessage().then(message => {
       this._environmentMessage = message;
+      this._environmentMessage = message;
+      getSP(this.context);
       jQuery("#workbenchPageContent").prop("style", "max-width: none");
       jQuery(".SPCanvas-canvas").prop("style", "max-width: none");
       jQuery(".CanvasZone").prop("style", "max-width: none");     

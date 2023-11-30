@@ -1,41 +1,84 @@
 import * as React from 'react';
 import { useState,useEffect,useRef } from 'react';
 
-import { menuOptions } from '../AuxiliarFunctions/jsonObjs';
+import { getDataExpandList } from '../AuxiliarFunctions/GeneralFunctions';
+
 require('../css/stylemenu.css');
 
 //import * as $ from 'jquery';
-
+interface SubDirection{    
+    Id: number,
+    Title: string,
+    Url: string,
+    Imagen: string,
+    Orden: number
+};
+interface MenuItems{
+    Title: string,
+    Url: string,
+    Columna: number,
+    SubDireccion:SubDirection[]
+};
 function Menu(): JSX.Element {
     const ref = useRef(null);
     /* eslint-disable  @typescript-eslint/no-explicit-any */
-    const [dependencies, setDependencies]= useState<any[]>([]); 
-    //const sunMenu = useRef(null);
-    const loadStartupComponents = ():void => {
-        const subMenus = document.querySelectorAll('.sub-menu');
+    const [dependencies, setDependencies]= useState<MenuItems[]>([]);     
+    
+    const getMenuItem = async() => {
+        try{
+            let _select='Title,Url,Columna,SubDireccion/Id,SubDireccion/Title,SubDireccion/Url,SubDireccion/Imagen,SubDireccion/Orden';
+            let _expand='SubDireccion';
+            let _filter='';    
+            let objResponse:MenuItems={
+                Title: '',
+                Url: '',
+                Columna:0,   
+                SubDireccion:[{
+                    Id: 0,
+                    Title: '',
+                    Url: '',
+                    Imagen: '',
+                    Orden: 0
+                }]
+
+            };   
+            let arrayResponse:MenuItems[]=[];
+            const response = await getDataExpandList('MenuDependencias',_select,_expand,_filter,'');
+
+            if (response.success) {
+                
+                console.log("response.data: ", response.data);
+              if(response.data.length>0){             
+                
+                /*response.data.forEach((item:any)=> {
+                    objResponse.Title=item.Title;
+                    objResponse.Url=item.Url;
+                    objResponse.Columna=item.Columna;
+                    objResponse.SubDireccion.Imagen=item.SubDireccion.Imagen                    
+                    arrayResponse.push(objResponse);
+
+                });*/
+                setDependencies(arrayResponse);
+              }
+            }
+        }catch(err){
+
+        }
+    };
+    const loadMenu = ():void => {
         const menuLinks = document.querySelectorAll('.menu-link');        
-        $('.navbar-toggler').click(function () {
-            $('.navbar-collapse').slideToggle(300);
+        $('.navbarM-toggler').click(function () {
+            $('.navbarM-collapse').slideToggle(300);
         });
         smallScreenMenu();
-        let temp: any; // eslint-disable-line @typescript-eslint/no-explicit-any
-        function resizeEnd(): void {
-            smallScreenMenu();
-        }
-
-        $(window).resize(function () {
-            clearTimeout(temp);
-            temp = setTimeout(resizeEnd, 100);
-            resetMenu();
-        });
-        
 
         function smallScreenMenu(): void {
             const widthValue = $(window).innerWidth();
             const width: any | undefined = widthValue ? widthValue : undefined; // eslint-disable-line @typescript-eslint/no-explicit-any
-            if (width <= 992) {
+            if (width <= 1700) {
                 menuLinks.forEach(function (item) {                                       
-                        item.addEventListener('click',function(){                            
+                        item.addEventListener('click',function(){  
+                            console.log("Event menu next slidetoggle");
                             $(this).next().slideToggle();
                         })                                           
                 });
@@ -46,43 +89,41 @@ function Menu(): JSX.Element {
                 });
             }
         }
-        function resetMenu(): void {
-            const widthValue = $(window).innerWidth();
-            const width: any | undefined = widthValue ? widthValue : undefined; // eslint-disable-line @typescript-eslint/no-explicit-any
-            if (width > 992) {
-                subMenus.forEach(function (item) {
-                    $(this).css('display', 'none');
-                });
-            }
-        }        
+    };
+    const loadStartupComponents = async() => {        
+        getMenuItem();
+        loadMenu();
+            
     };
     useEffect(() => {
-        setDependencies(menuOptions);          
+        
+        /*setDependencies(menuOptions);          
         const element2 = ref.current;
         if(element2)
-            loadStartupComponents();
+            ;*/
         
-    }, [dependencies]);
+        loadStartupComponents().catch(console.error);    
+    }, []);
     
     return (
         <>
             <div>
                 <div className="main-wrapper">
-                    <nav className="navbar">
+                    <nav className="navbarM">
                         <div className="brand-and-icon">
-                            <a href="index.html" className="navbar-brand" />
-                            <button type="button" className="navbar-toggler">
+                            <a href="index.html" className="navbarM-brand" />
+                            <button type="button" className="navbarM-toggler">
                                 <i className="fas fa-bars" />
                             </button>
                         </div>
-                        <div className="navbar-collapse">
-                            <ul className="navbar-nav">
+                        <div className="navbarM-collapse">
+                            <ul className="navbarM-nav">
                                 {                                    
                                     dependencies.map(item => {
                                         return (
                                             <>
                                                 <li>
-                                                    <a href={item.href} className = "menu-link">{item.title}
+                                                    <a href={item.Url} className = "menu-link">{item.Title}
                                                         <span className="drop-icon">
                                                             <i className="fas fa-chevron-down" />
                                                         </span>
@@ -92,10 +133,10 @@ function Menu(): JSX.Element {
                                                             <h4>Dependencias</h4>
                                                             <ul>
                                                                 {
-                                                                    item.items.map((submenu:any) => { /* eslint-disable  @typescript-eslint/no-explicit-any */
+                                                                    item.SubDireccion.map((submenu:any) => { /* eslint-disable  @typescript-eslint/no-explicit-any */
                                                                         return (
                                                                             <>
-                                                                                {submenu.columna === 1 ? <li><a href={submenu.href}>{submenu.title}</a></li> : ''}
+                                                                                {submenu.columna === 1 ? <li><a href={submenu.Url}>{submenu.Title}</a></li> : ''}
                                                                             </>
                                                                         );
                                                                     })
@@ -106,10 +147,10 @@ function Menu(): JSX.Element {
                                                             <h4>Dependencias</h4>
                                                             <ul>
                                                                 {
-                                                                    item.items.map((submenu:any) => { /* eslint-disable  @typescript-eslint/no-explicit-any */
+                                                                    item.SubDireccion.map((submenu:any) => { /* eslint-disable  @typescript-eslint/no-explicit-any */
                                                                         return (
                                                                             <>
-                                                                                {submenu.columna === 2 ? <li><a href={submenu.href}>{submenu.title}</a></li> : ''}
+                                                                                {submenu.columna === 2 ? <li><a href={submenu.Url}>{submenu.Title}</a></li> : ''}
                                                                             </>
                                                                         );
                                                                     })
@@ -121,7 +162,7 @@ function Menu(): JSX.Element {
                                                             <button type="button" className="btn">Ingresar</button>
                                                         </div>
                                                         <div className="sub-menu-item">
-                                                            <img src={item.Image} alt="" />
+                                                            {/*<img src={item.SubDireccion.Imagen} alt="" />*/}
                                                         </div>
                                                     </div>
                                                 </li>

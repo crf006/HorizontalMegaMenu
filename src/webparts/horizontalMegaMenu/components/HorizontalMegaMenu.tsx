@@ -2,14 +2,16 @@ import * as React from 'react';
 import { IHorizontalMegaMenuProps } from './IHorizontalMegaMenuProps';
 
 import { SPComponentLoader } from '@microsoft/sp-loader';
+import HorizontalBar from './HorizontalBar';
 import Menu from './Menu';
-
-
 
 export default class HorizontalMegaMenu extends React.Component<IHorizontalMegaMenuProps, {}> {
   public render(): React.ReactElement<IHorizontalMegaMenuProps> {
     return (
-      <Menu/>
+      <React.Fragment>
+        <HorizontalBar/>
+        <Menu/>
+      </React.Fragment>
     );
   }
   componentDidMount(): void {
