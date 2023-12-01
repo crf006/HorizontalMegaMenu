@@ -1,8 +1,8 @@
 import { getSP } from "../pnpjsConfig";
 import { SPFI } from "@pnp/sp";
 import "@pnp/sp/webs";
-
-export const getFieldsDataList = async (fields: string, listName: string, query: string) => {
+/* eslint-disable  @typescript-eslint/no-explicit-any */
+export async function getFieldsDataList(fields: string, listName: string, query: string):Promise<any> {
     const sp: SPFI = getSP();
     const dataResult = {
       success: false,
@@ -10,7 +10,7 @@ export const getFieldsDataList = async (fields: string, listName: string, query:
       data: []
     };
     try {
-      const result: [] = await sp.web.lists.getByTitle(`${listName}`).items.select(fields).filter(`${query}`).orderBy("Orden", true)();      
+      const result: [] = await sp.web.lists.getByTitle(`${listName}`).items.select(fields).filter(`${query}`)();      
       if (result.length > 0) {
         dataResult.success = true;
         dataResult.errorMessage = '';
@@ -28,8 +28,9 @@ export const getFieldsDataList = async (fields: string, listName: string, query:
       dataResult.data = [];
       return dataResult;
     }
-  };
-  export const getDataExpandList = async(listName:string,select:string,expand:string,filter:string,numberFields:string) => {
+  }
+  /* eslint-disable  @typescript-eslint/no-explicit-any */
+  export const getDataExpandList = async(listName:string,select:string,expand:string,filter:string,numberFields:string):Promise<any> => {
     const sp: SPFI = getSP();
     const dataResult = {
         success:false,

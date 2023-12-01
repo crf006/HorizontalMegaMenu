@@ -1,70 +1,28 @@
 import * as React from 'react';
 import { useState,useEffect,useRef } from 'react';
 
-import { getDataExpandList } from '../AuxiliarFunctions/GeneralFunctions';
+import { getFieldsDataList } from '../AuxiliarFunctions/GeneralFunctions';
+
+import * as $ from 'jquery';
 
 require('../css/stylemenu.css');
-
-//import * as $ from 'jquery';
-interface SubDirection{    
+interface Dependencies{        
+    Title: string,
+    Url: string,
+    Column: number,    
+}
+interface MenuItems{
     Id: number,
     Title: string,
     Url: string,
-    Imagen: string,
-    Orden: number
-};
-interface MenuItems{
-    Title: string,
-    Url: string,
-    Columna: number,
-    SubDireccion:SubDirection[]
-};
+    Image: string,
+    Order: number
+    Dependencies:Dependencies[]
+}
 function Menu(): JSX.Element {
     const ref = useRef(null);
     /* eslint-disable  @typescript-eslint/no-explicit-any */
     const [dependencies, setDependencies]= useState<MenuItems[]>([]);     
-    
-    const getMenuItem = async() => {
-        try{
-            let _select='Title,Url,Columna,SubDireccion/Id,SubDireccion/Title,SubDireccion/Url,SubDireccion/Imagen,SubDireccion/Orden';
-            let _expand='SubDireccion';
-            let _filter='';    
-            let objResponse:MenuItems={
-                Title: '',
-                Url: '',
-                Columna:0,   
-                SubDireccion:[{
-                    Id: 0,
-                    Title: '',
-                    Url: '',
-                    Imagen: '',
-                    Orden: 0
-                }]
-
-            };   
-            let arrayResponse:MenuItems[]=[];
-            const response = await getDataExpandList('MenuDependencias',_select,_expand,_filter,'');
-
-            if (response.success) {
-                
-                console.log("response.data: ", response.data);
-              if(response.data.length>0){             
-                
-                /*response.data.forEach((item:any)=> {
-                    objResponse.Title=item.Title;
-                    objResponse.Url=item.Url;
-                    objResponse.Columna=item.Columna;
-                    objResponse.SubDireccion.Imagen=item.SubDireccion.Imagen                    
-                    arrayResponse.push(objResponse);
-
-                });*/
-                setDependencies(arrayResponse);
-              }
-            }
-        }catch(err){
-
-        }
-    };
     const loadMenu = ():void => {
         const menuLinks = document.querySelectorAll('.menu-link');        
         $('.navbarM-toggler').click(function () {
@@ -84,25 +42,73 @@ function Menu(): JSX.Element {
                 });
             } else {
                 menuLinks.forEach(function (item) {
-                    console.log(this);
+                    console.log( $(this));
                     $(this).off('click');
                 });
             }
         }
     };
-    const loadStartupComponents = async() => {        
-        getMenuItem();
-        loadMenu();
+    const getMenuItem = async():Promise<any> => {
+        try{
+            const _fields='Id,Title,Url,Imagen,Orden';            
+            const _query='';    
+           
+            const arrayResponse:any[]=[];
+            const response:any = await getFieldsDataList(_fields,'MenuSubdirecciones',_query);
+            if (response.success) {                                
+              if(response.data.length>0)
+              {  
+                for(let i=0;i<=response.data.length-1;i++)           
+                {  
+                    const objResponse:MenuItems={
+                        Id: 0,
+                        Title: '',
+                        Url: '',
+                        Image: '',
+                        Order: 0,
+                        Dependencies:[{
+                            Title: '',
+                            Url: '',
+                            Column: 0                    
+                        }]
+        
+                    };                
+                    objResponse.Id=response.data[i].Id;
+                    objResponse.Title=response.data[i].Title;
+                    objResponse.Url=response.data[i].Url;
+                    objResponse.Image=response.data[i].Imagen;
+                    objResponse.Order=response.data[i].Orden;
+                    const _query=`SubDireccion/Id eq ${response.data[i].Id}`;
+                    const _dependencies=await getFieldsDataList('Title,Url,Columna','MenuDependencias',_query);
+                    if(_dependencies.success)
+                    {
+                        _dependencies.data.forEach((item:any)=> {
+                            objResponse.Dependencies.push({
+                                Title: item.Title,
+                                Url: item.Url,
+                                Column: item.Columna                                
+                            })
+                        });
+
+                    }                                       
+                    arrayResponse.push(objResponse);        
+                }    
+                console.log("arrayResponse: ",arrayResponse);
+                setDependencies(arrayResponse);
+                loadMenu();
+              }
+            }
+        }catch(err){
+            console.log("Error processing data - ",err);
+        }
+    };
+   
+    const loadStartupComponents = async():Promise<void> => {        
+        await getMenuItem();        
             
     };
-    useEffect(() => {
-        
-        /*setDependencies(menuOptions);          
-        const element2 = ref.current;
-        if(element2)
-            ;*/
-        
-        loadStartupComponents().catch(console.error);    
+    useEffect(() => {       
+        loadStartupComponents();  
     }, []);
     
     return (
@@ -133,10 +139,10 @@ function Menu(): JSX.Element {
                                                             <h4>Dependencias</h4>
                                                             <ul>
                                                                 {
-                                                                    item.SubDireccion.map((submenu:any) => { /* eslint-disable  @typescript-eslint/no-explicit-any */
+                                                                    item.Dependencies.map((submenu:any) => { /* eslint-disable  @typescript-eslint/no-explicit-any */
                                                                         return (
                                                                             <>
-                                                                                {submenu.columna === 1 ? <li><a href={submenu.Url}>{submenu.Title}</a></li> : ''}
+                                                                                {submenu.Column === 1 ? <li><a href={submenu.Url}>{submenu.Title}</a></li> : ''}
                                                                             </>
                                                                         );
                                                                     })
@@ -147,10 +153,10 @@ function Menu(): JSX.Element {
                                                             <h4>Dependencias</h4>
                                                             <ul>
                                                                 {
-                                                                    item.SubDireccion.map((submenu:any) => { /* eslint-disable  @typescript-eslint/no-explicit-any */
+                                                                    item.Dependencies.map((submenu:any) => { /* eslint-disable  @typescript-eslint/no-explicit-any */
                                                                         return (
                                                                             <>
-                                                                                {submenu.columna === 2 ? <li><a href={submenu.Url}>{submenu.Title}</a></li> : ''}
+                                                                                {submenu.Column === 2 ? <li><a href={submenu.Url}>{submenu.Title}</a></li> : ''}
                                                                             </>
                                                                         );
                                                                     })
@@ -162,7 +168,7 @@ function Menu(): JSX.Element {
                                                             <button type="button" className="btn">Ingresar</button>
                                                         </div>
                                                         <div className="sub-menu-item">
-                                                            {/*<img src={item.SubDireccion.Imagen} alt="" />*/}
+                                                            <img src={item.Image} alt="" />
                                                         </div>
                                                     </div>
                                                 </li>

@@ -10,7 +10,7 @@ export default class HorizontalMegaMenu extends React.Component<IHorizontalMegaM
     return (
       <React.Fragment>
         <HorizontalBar/>
-        <Menu/>
+        <Menu/>     
       </React.Fragment>
     );
   }

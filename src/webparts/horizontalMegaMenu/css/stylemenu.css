@@ -185,6 +185,9 @@
 
 /* Media Queries */
 @media screen and (min-width: 1700px){
+    .main-wrapper ul{
+        margin-bottom: 0rem !important;
+    }
     .main-wrapper ul li{
         width: 10%;
     }
@@ -194,7 +197,7 @@
         align-items: center;
         border-bottom: 1px solid #ddd;
         /*padding: 0 5rem;*/
-        position: relative;
+        position: relative;        
     }
     .navbarM-toggler{
         display: none;
